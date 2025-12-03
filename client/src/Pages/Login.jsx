@@ -14,17 +14,22 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     try {
-      const user = await login(email, password);
+      const response = await login(email, password);
+      const user = response?.user;
+
+      // Navigate based on role
       if (user?.role === "user") {
         navigate("/jobs-posting");
       } else if (user?.role === "hr") {
         navigate("/add-job-posting");
+      } else {
+        alert("Unknown user role");
       }
-      
-      console.log(email, password);
+
       setEmail("");
       setPassword("");
     } catch (err) {
+      console.error("Login error:", err);
       alert(err.message || "Login failed");
     } finally {
       setLoading(false);

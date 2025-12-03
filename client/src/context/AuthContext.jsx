@@ -24,6 +24,7 @@ export const AuthProvider = ({ children }) => {
       // Redirect based on role
       if (role === "user") navigate("/jobs-posting");
       else if (role === "hr") navigate("/add-job-posting");
+      return res.data;
 
     } catch (err) {
       console.error("Login failed:", err.response?.data || err.message);
