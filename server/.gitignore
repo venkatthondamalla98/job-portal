@@ -1,0 +1,4 @@
+/uploads/resumes/*
+!/uploads/resumes/.gitkeep
+node_modules
+.env
